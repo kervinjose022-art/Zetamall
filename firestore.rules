@@ -1,0 +1,197 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- DEFAULT DENY ALL ---
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- SECURITY HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified()
+        && request.auth.token.email == 'kervinjose022@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidZetaTradeUser(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'realBalance', 'demoBalance', 'role', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'uid', 'name', 'email', 'realBalance', 'demoBalance', 'totalProfit', 'totalLoss', 'role', 'status', 'createdAt', 'tradesCount', 'wonTradesCount'])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && (!('uid' in data) || (data.uid is string && data.uid.size() <= 128))
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.realBalance is number && data.realBalance >= 0
+        && data.demoBalance is number && data.demoBalance >= 0
+        && (!('totalProfit' in data) || (data.totalProfit is number && data.totalProfit >= 0))
+        && (!('totalLoss' in data) || (data.totalLoss is number && data.totalLoss >= 0))
+        && (!('tradesCount' in data) || (data.tradesCount is number && data.tradesCount >= 0))
+        && (!('wonTradesCount' in data) || (data.wonTradesCount is number && data.wonTradesCount >= 0))
+        && data.role in ['user', 'vip', 'admin']
+        && data.status in ['active', 'suspended']
+        && data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidZetaTradeDeposit(data) {
+      return data.keys().hasAll(['id', 'userId', 'userName', 'userEmail', 'amount', 'method', 'receiptImage', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'userName', 'userEmail', 'amount', 'method', 'reference', 'receiptImage', 'status', 'createdAt'])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128
+        && data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 120
+        && data.userEmail is string && data.userEmail.size() >= 3 && data.userEmail.size() <= 160
+        && data.amount is number && data.amount >= 10 && data.amount <= 1000000
+        && data.method in ['usdt', 'binance', 'pagomovil']
+        && (!('reference' in data) || (data.reference is string && data.reference.size() <= 120))
+        && data.receiptImage is string && data.receiptImage.size() >= 10 && data.receiptImage.size() <= 450000
+        && data.status in ['pending', 'approved', 'rejected']
+        && data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidZetaMallProduct(data) {
+      return data.keys().hasAll(['id', 'name', 'category', 'price'])
+        && data.keys().hasOnly(['id', 'name', 'subtitle', 'category', 'price', 'originalPrice', 'discountPct', 'rating', 'reviewCount', 'images', 'colors', 'sizes', 'stock', 'soldCount', 'isFlashDeal', 'isBestSeller', 'isNew', 'isFeaturedInBanner', 'wholesaleTiers', 'description', 'features'])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 180
+        && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 240))
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.price is number && data.price >= 0
+        && (!('originalPrice' in data) || (data.originalPrice is number && data.originalPrice >= 0))
+        && (!('discountPct' in data) || (data.discountPct is number && data.discountPct >= 0 && data.discountPct <= 100))
+        && (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5))
+        && (!('reviewCount' in data) || (data.reviewCount is number && data.reviewCount >= 0))
+        && (!('stock' in data) || (data.stock is number && data.stock >= 0))
+        && (!('soldCount' in data) || (data.soldCount is number && data.soldCount >= 0))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 2000))
+        && (!('images' in data) || (data.images is list && data.images.size() <= 6 && (data.images.size() == 0 || (data.images[0] is string && data.images[0].size() <= 450000))))
+        && (!('colors' in data) || (data.colors is list && data.colors.size() <= 20 && (data.colors.size() == 0 || (data.colors[0] is string && data.colors[0].size() <= 60))))
+        && (!('sizes' in data) || (data.sizes is list && data.sizes.size() <= 20 && (data.sizes.size() == 0 || (data.sizes[0] is string && data.sizes[0].size() <= 40))))
+        && (!('features' in data) || (data.features is list && data.features.size() <= 20 && (data.features.size() == 0 || (data.features[0] is string && data.features[0].size() <= 240))));
+    }
+
+    function isValidZetaMallOrder(data) {
+      return data.keys().hasAll(['id', 'userId', 'customerName', 'customerPhone', 'total', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'customerName', 'customerPhone', 'customerEmail', 'shippingAddress', 'city', 'items', 'subtotal', 'discount', 'shippingCost', 'total', 'paymentMethod', 'status', 'createdAt'])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.customerPhone is string && data.customerPhone.size() >= 1 && data.customerPhone.size() <= 40
+        && (!('customerEmail' in data) || (data.customerEmail is string && data.customerEmail.size() <= 160))
+        && (!('shippingAddress' in data) || (data.shippingAddress is string && data.shippingAddress.size() <= 300))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 120))
+        && (!('items' in data) || (data.items is list && data.items.size() <= 50))
+        && (!('subtotal' in data) || (data.subtotal is number && data.subtotal >= 0))
+        && (!('discount' in data) || (data.discount is number && data.discount >= 0))
+        && (!('shippingCost' in data) || (data.shippingCost is number && data.shippingCost >= 0))
+        && data.total is number && data.total >= 0
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 40))
+        && data.status in ['pendiente', 'procesando', 'pagado', 'enviado', 'entregado', 'cancelado']
+        && data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidZetaMallCustomer(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['id', 'uid', 'name', 'email', 'phone', 'address', 'city', 'role', 'createdAt', 'registeredAt'])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && (!('uid' in data) || (data.uid is string && data.uid.size() <= 128))
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
+        && (!('address' in data) || (data.address is string && data.address.size() <= 300))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 120))
+        && data.role in ['customer', 'admin']
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && (!('registeredAt' in data) || (data.registeredAt is string && data.registeredAt.size() <= 64));
+    }
+
+    // --- ZETATRADE USERS ---
+    match /zetatrade_users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isVerified()
+        && isValidZetaTradeUser(request.resource.data)
+        && ((isOwner(userId) && request.resource.data.role == 'user' && request.resource.data.status == 'active') || isAdmin());
+      allow update: if isValidId(userId)
+        && isVerified()
+        && isValidZetaTradeUser(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (isAdmin() || (isOwner(userId) && request.resource.data.role == resource.data.role && request.resource.data.status == resource.data.status));
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // --- ZETATRADE DEPOSITS ---
+    match /zetatrade_deposits/{depositId} {
+      allow get: if isValidId(depositId) && isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if isValidId(depositId)
+        && isVerified()
+        && isValidZetaTradeDeposit(request.resource.data)
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if isValidId(depositId)
+        && isAdmin()
+        && isValidZetaTradeDeposit(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isValidId(depositId) && isAdmin();
+    }
+
+    // --- ZETAMALL PRODUCTS (Public Catalog Read, Admin Write) ---
+    match /zetamall_products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create, update: if isValidId(productId) && isAdmin() && isValidZetaMallProduct(request.resource.data);
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    // --- ZETAMALL ORDERS ---
+    match /zetamall_orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if isValidId(orderId)
+        && isVerified()
+        && isValidZetaMallOrder(request.resource.data)
+        && request.resource.data.userId == request.auth.uid;
+      allow update: if isValidId(orderId)
+        && isAdmin()
+        && isValidZetaMallOrder(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // --- ZETAMALL CUSTOMERS ---
+    match /zetamall_customers/{customerId} {
+      allow get: if isValidId(customerId) && (isOwner(customerId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(customerId)
+        && isVerified()
+        && isValidZetaMallCustomer(request.resource.data)
+        && ((isOwner(customerId) && request.resource.data.role == 'customer') || isAdmin());
+      allow update: if isValidId(customerId)
+        && isVerified()
+        && isValidZetaMallCustomer(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (isAdmin() || (isOwner(customerId) && request.resource.data.role == resource.data.role));
+      allow delete: if isValidId(customerId) && isAdmin();
+    }
+  }
+}

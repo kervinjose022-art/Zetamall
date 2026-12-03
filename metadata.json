@@ -1,0 +1,6 @@
+{
+  "name": "ZetaMall",
+  "description": "ZetaMall - Tienda online oficial con envíos rápidos y atención directa por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
