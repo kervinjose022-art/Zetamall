@@ -166,7 +166,7 @@ export const ZetaHeader: React.FC<ZetaHeaderProps> = ({
 
           {/* Direct Public APK Download */}
           <a
-            href="https://web-shop-mocha.vercel.app/ZetaMall.apk"
+            href="/ZetaMall.apk"
             download="ZetaMall.apk"
             title="Descargar App Oficial ZetaMall (.apk)"
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 hover:text-emerald-800 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
