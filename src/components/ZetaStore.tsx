@@ -89,6 +89,140 @@ const inferBrandId = (p: Product, availableBrands: BrandCatalog[]): string => {
   if (hay.includes('salomon')) return 'salomon';
   if (hay.includes('acg')) return 'acg';
   if (hay.includes('on cloud') || hay.includes('cloudtec') || hay.includes('cloud')) return 'oncloud';
+  if (hay.includes('clk') || hay.includes('hdmi-hdmi-8k')) return 'clk';
+  if (
+    hay.includes('bellaliss') ||
+    hay.includes('bella-') ||
+    hay.includes('b-1934n') ||
+    hay.includes('b-1935v') ||
+    hay.includes('b-1935n') ||
+    hay.includes('b-1929')
+  ) {
+    return 'bellaliss';
+  }
+  if (
+    hay.includes('wmark') ||
+    hay.includes('kemei') ||
+    hay.includes('vgr') ||
+    hay.includes('wahl') ||
+    hay.includes('regmilton') ||
+    hay.includes('remington') ||
+    hay.includes('km-2274') ||
+    hay.includes('km-1677') ||
+    hay.includes('km-8526') ||
+    hay.includes('km-1550') ||
+    hay.includes('km-8534') ||
+    hay.includes('km-8531') ||
+    hay.includes('km-c58') ||
+    hay.includes('v-977') ||
+    hay.includes('v-640') ||
+    hay.includes('v-001') ||
+    hay.includes('re-2567') ||
+    hay.includes('rz-16') ||
+    hay.includes('peine de barbería')
+  ) {
+    return 'barberia';
+  }
+  if (
+    hay.includes('jbl') ||
+    hay.includes('qkz') ||
+    hay.includes('kts-1057') ||
+    hay.includes('ultrapods') ||
+    hay.includes('m25') ||
+    hay.includes('sy-12') ||
+    hay.includes('conducción de aire') ||
+    hay.includes('micrófono') ||
+    hay.includes('microfono') ||
+    hay.includes('mic-k10') ||
+    hay.includes('mic-ks11') ||
+    hay.includes('mic-j13') ||
+    hay.includes('mic-q9') ||
+    hay.includes('mic-q12') ||
+    hay.includes('mic-q18')
+  ) {
+    return 'audio';
+  }
+  if (
+    hay.includes('wecome') ||
+    hay.includes('wdc-') ||
+    hay.includes('pl-48') ||
+    hay.includes('u300') ||
+    hay.includes('ka-82ms') ||
+    hay.includes('my-120w') ||
+    hay.includes('ak-66') ||
+    hay.includes('w58rgb') ||
+    hay.includes('k88') ||
+    hay.includes('plug-x6') ||
+    hay.includes('forts') ||
+    hay.includes('fts-cv36') ||
+    hay.includes('otg') ||
+    hay.includes('adap-eu') ||
+    hay.includes('ina-x3') ||
+    hay.includes('vol-su-8') ||
+    hay.includes('p5-520') ||
+    hay.includes('proyector amarillo') ||
+    hay.includes('hy300') ||
+    hay.includes('cam-bom') ||
+    hay.includes('bombillo') ||
+    hay.includes('usb-multi') ||
+    hay.includes('fs-260') ||
+    hay.includes('ay-49g') ||
+    hay.includes('k555') ||
+    hay.includes('trip-q3') ||
+    hay.includes('trípode inteligente')
+  ) {
+    return 'wecome';
+  }
+  if (
+    hay.includes('smartwatch') ||
+    hay.includes('smartwach') ||
+    hay.includes('kr-818') ||
+    hay.includes('h95') ||
+    hay.includes('ultra 7') ||
+    hay.includes('tk25') ||
+    hay.includes('gus-02')
+  ) {
+    return 'smartwatch';
+  }
+  if (
+    hay.includes('humidificador') ||
+    hay.includes('humificador') ||
+    hay.includes('astronauta') ||
+    hay.includes('labubu') ||
+    hay.includes('jh-201') ||
+    hay.includes('x37') ||
+    hay.includes('cintas led') ||
+    hay.includes('led-5050') ||
+    hay.includes('pizarra led') ||
+    hay.includes('piz-mag') ||
+    hay.includes('lampara lunar') ||
+    hay.includes('lámpara lunar') ||
+    hay.includes('coser') ||
+    hay.includes('nebulizador') ||
+    hay.includes('batidor') ||
+    hay.includes('mochila anticaída') ||
+    hay.includes('esencias') ||
+    hay.includes('esencia') ||
+    hay.includes('hankey') ||
+    hay.includes('escencias') ||
+    hay.includes('secador de zapatos') ||
+    hay.includes('lsf-006')
+  ) {
+    return 'hogar';
+  }
+  if (
+    hay.includes('maleta de maquillaje') ||
+    hay.includes('hielo facial') ||
+    hay.includes('espejo de maquillaje') ||
+    hay.includes('extractor de puntos') ||
+    hay.includes('callos') ||
+    hay.includes('depiladora') ||
+    hay.includes('limpiador facial') ||
+    hay.includes('dremel') ||
+    hay.includes('mercedes 2000')
+  ) {
+    return 'maquillaje';
+  }
   return '';
 };
 
@@ -131,9 +265,14 @@ export const ZetaStore: React.FC = () => {
       const saved = localStorage.getItem('zetamall_v2_brands');
       if (saved) {
         const parsed: BrandCatalog[] = JSON.parse(saved);
-        const existingIds = new Set(parsed.map((b) => b.id));
+        const initialById = new Map(INITIAL_BRANDS.map((b) => [b.id, b]));
+        const synced = parsed.map((b) => {
+          const latest = initialById.get(b.id);
+          return latest ? { ...b, name: latest.name, subtitle: latest.subtitle, category: latest.category, priceUsd: latest.priceUsd } : b;
+        });
+        const existingIds = new Set(synced.map((b) => b.id));
         const missing = INITIAL_BRANDS.filter((b) => !existingIds.has(b.id));
-        return [...parsed, ...missing];
+        return [...synced, ...missing];
       }
       return INITIAL_BRANDS;
     } catch {
@@ -149,9 +288,23 @@ export const ZetaStore: React.FC = () => {
       const saved = localStorage.getItem('zetamall_v2_products');
       if (saved) {
         const parsed: Product[] = JSON.parse(saved);
-        const existingIds = new Set(parsed.map((p) => p.id));
+        const initialById = new Map(INITIAL_PRODUCTS.map((p) => [p.id, p]));
+        const synced = parsed.map((p) => {
+          const latest = initialById.get(p.id);
+          return latest
+            ? {
+                ...p,
+                category: latest.category,
+                brand: latest.brand,
+                price: latest.price,
+                originalPrice: latest.originalPrice,
+                discountPct: latest.discountPct
+              }
+            : p;
+        });
+        const existingIds = new Set(synced.map((p) => p.id));
         const missingInitial = INITIAL_PRODUCTS.filter((p) => !existingIds.has(p.id) && !deletedSet.has(p.id));
-        return [...parsed, ...missingInitial];
+        return [...synced, ...missingInitial];
       }
       return INITIAL_PRODUCTS.filter((p) => !deletedSet.has(p.id));
     } catch {

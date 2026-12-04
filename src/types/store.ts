@@ -29,7 +29,7 @@ export interface BrandCatalog {
   subtitle: string;
   category: string;
   priceUsd: number;
-  logoType: 'cat' | 'timberland' | 'givenchy' | 'salomon' | 'acg' | 'oncloud' | 'custom';
+  logoType: 'cat' | 'timberland' | 'givenchy' | 'salomon' | 'acg' | 'oncloud' | 'clk' | 'bellaliss' | 'barberia' | 'wecome' | 'audio' | 'smartwatch' | 'hogar' | 'maquillaje' | 'custom';
   coverImage: string;
 }
 

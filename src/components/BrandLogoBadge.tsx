@@ -97,6 +97,142 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({ brand }) => {
         </div>
       );
 
+    case 'clk':
+      return (
+        <div className="w-34 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center gap-2 px-3 shadow-xs shrink-0">
+          <div className="w-7 h-7 rounded-full bg-orange-500 text-white font-black text-xs flex items-center justify-center shrink-0">
+            CLK
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-black text-[13px] tracking-tight text-slate-900 whitespace-nowrap">
+              CLK Tech
+            </span>
+            <span className="text-[8px] font-bold tracking-wider text-orange-600 uppercase mt-0.5">
+              VIVE EL FUTURO
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'bellaliss':
+      return (
+        <div className="w-36 h-14 rounded-xl bg-neutral-950 border border-amber-500/40 flex items-center justify-center gap-2 px-3 shadow-xs shrink-0">
+          <div className="w-7 h-7 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-neutral-950 font-black text-xs flex items-center justify-center shrink-0">
+            BL
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-serif italic font-extrabold text-[14px] tracking-tight text-white whitespace-nowrap">
+              BellaLiss
+            </span>
+            <span className="text-[7px] font-bold tracking-[0.16em] text-amber-400 uppercase mt-0.5">
+              PROFESSIONAL
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'barberia':
+      return (
+        <div className="w-38 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center gap-2 px-3 shadow-xs shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-red-600 text-white font-black text-xs flex items-center justify-center shrink-0">
+            W
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-black text-[11px] tracking-wide text-slate-900 uppercase whitespace-nowrap">
+              WMARK · KEMEI · VGR
+            </span>
+            <span className="text-[7px] font-bold tracking-[0.14em] text-red-600 uppercase mt-0.5">
+              BARBER PRO & WAHL
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'wecome':
+      return (
+        <div className="w-38 h-14 rounded-xl bg-slate-950 border border-emerald-500/40 flex items-center justify-center gap-2 px-3 shadow-xs shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-emerald-500 text-white font-black text-xs flex items-center justify-center shrink-0">
+            W
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-black text-[12px] tracking-tight text-white whitespace-nowrap">
+              WECOME · LED
+            </span>
+            <span className="text-[7px] font-bold tracking-[0.12em] text-emerald-400 uppercase mt-0.5">
+              GADGETS & CABLES
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'audio':
+      return (
+        <div className="w-38 h-14 rounded-xl bg-neutral-950 border border-orange-500/40 flex items-center justify-center gap-2 px-3 shadow-xs shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-orange-500 text-white font-black text-xs flex items-center justify-center shrink-0">
+            AP
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-black text-[12px] tracking-tight text-white whitespace-nowrap">
+              AUDIO PRO
+            </span>
+            <span className="text-[7px] font-bold tracking-[0.12em] text-orange-400 uppercase mt-0.5">
+              JBL · MICRÓFONOS
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'smartwatch':
+      return (
+        <div className="w-38 h-14 rounded-xl bg-neutral-950 border border-sky-500/40 flex items-center justify-center gap-2 px-3 shadow-xs shrink-0">
+          <div className="w-7 h-7 rounded-full bg-sky-500 text-white font-black text-xs flex items-center justify-center shrink-0">
+            SW
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-extrabold text-[12px] tracking-tight text-white whitespace-nowrap">
+              SmartWatch
+            </span>
+            <span className="text-[7px] font-bold tracking-[0.14em] text-sky-400 uppercase mt-0.5">
+              AMOLED & COMBOS
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'hogar':
+      return (
+        <div className="w-38 h-14 rounded-xl bg-indigo-950 border border-indigo-400/40 flex items-center justify-center gap-2 px-3 shadow-xs shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-indigo-500 text-white font-black text-xs flex items-center justify-center shrink-0">
+            HG
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-extrabold text-[12px] tracking-tight text-white whitespace-nowrap">
+              Hogar & Deco
+            </span>
+            <span className="text-[7px] font-bold tracking-[0.12em] text-indigo-300 uppercase mt-0.5">
+              PROYECTORES & LED
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'maquillaje':
+      return (
+        <div className="w-38 h-14 rounded-xl bg-rose-950 border border-rose-400/40 flex items-center justify-center gap-2 px-3 shadow-xs shrink-0">
+          <div className="w-7 h-7 rounded-full bg-rose-500 text-white font-black text-xs flex items-center justify-center shrink-0">
+            MK
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-serif italic font-extrabold text-[13px] tracking-tight text-white whitespace-nowrap">
+              Makeup Pro
+            </span>
+            <span className="text-[7px] font-bold tracking-[0.14em] text-rose-300 uppercase mt-0.5">
+              SKINCARE & MALETAS
+            </span>
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div className="w-32 h-14 rounded-xl bg-slate-900 flex items-center justify-center gap-2 px-3 shadow-xs border border-slate-800 shrink-0">

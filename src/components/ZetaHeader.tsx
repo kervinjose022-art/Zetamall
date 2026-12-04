@@ -25,7 +25,8 @@ import {
   Car,
   Package,
   Layers,
-  Smartphone
+  Smartphone,
+  Dumbbell
 } from 'lucide-react';
 import { Currency, CustomerUser, StoreCategory } from '../types/store';
 import { STORE_CATEGORIES } from '../data/initialProducts';
@@ -297,6 +298,7 @@ export const ZetaHeader: React.FC<ZetaHeaderProps> = ({
               case 'joyeria': return <Watch className="w-3.5 h-3.5" />;
               case 'hogar': return <Home className="w-3.5 h-3.5" />;
               case 'belleza': return <Sparkles className="w-3.5 h-3.5" />;
+              case 'deportes': return <Dumbbell className="w-3.5 h-3.5" />;
               case 'vehiculos': return <Car className="w-3.5 h-3.5" />;
               case 'alimentos': return <Package className="w-3.5 h-3.5" />;
               default: return <Layers className="w-3.5 h-3.5" />;
